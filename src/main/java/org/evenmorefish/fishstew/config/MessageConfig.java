@@ -4,8 +4,8 @@ import org.bukkit.entity.Player;
 import org.evenmorefish.fishstew.FishStewPlugin;
 import org.jspecify.annotations.NonNull;
 import uk.firedev.daisylib.config.UpdatableConfig;
-import uk.firedev.daisylib.messages.message.ComponentMessage;
-import uk.firedev.daisylib.messages.message.ComponentSingleMessage;
+import uk.firedev.daisylib.messages.message.Message;
+import uk.firedev.daisylib.messages.message.SingleMessage;
 
 public class MessageConfig extends UpdatableConfig {
 
@@ -29,38 +29,38 @@ public class MessageConfig extends UpdatableConfig {
         return INSTANCE;
     }
 
-    public @NonNull ComponentSingleMessage getPrefix() {
-        return super.getComponentMessage("prefix", "<gray>[FishStew]</gray> ").toSingleMessage();
+    public @NonNull SingleMessage getPrefix() {
+        return super.getMessage("prefix", "<gray>[FishStew]</gray> ").toSingleMessage();
     }
 
-    public @NonNull ComponentMessage<?, ?> getReloaded() {
-        return getComponentMessage("reloaded", "{prefix}<white>Successfully reloaded the plugin.");
+    public @NonNull Message<?, ?> getReloaded() {
+        return getMessage("reloaded", "{prefix}<white>Successfully reloaded the plugin.");
     }
 
-    public @NonNull ComponentMessage<?, ?> getStewReceived() {
-        return getComponentMessage("stew-received", "{prefix}<white>You have been given a fish stew.");
+    public @NonNull Message<?, ?> getStewReceived() {
+        return getMessage("stew-received", "{prefix}<white>You have been given a fish stew.");
     }
 
-    public @NonNull ComponentMessage<?, ?> getStewGiven(@NonNull Player target) {
-        return getComponentMessage("stew-given", "{prefix}<white>You have given {target} a fish stew.")
+    public @NonNull Message<?, ?> getStewGiven(@NonNull Player target) {
+        return getMessage("stew-given", "{prefix}<white>You have given {target} a fish stew.")
             .replace("{target}", target.name());
     }
 
-    public @NonNull ComponentMessage<?, ?> getNotEnoughPlayers() {
-        return getComponentMessage("not-enough-players", "{prefix}<white>There are not enough players online to start the competition.");
+    public @NonNull Message<?, ?> getNotEnoughPlayers() {
+        return getMessage("not-enough-players", "{prefix}<white>There are not enough players online to start the competition.");
     }
 
-    public @NonNull ComponentMessage<?, ?> getCompetitionActive() {
-        return getComponentMessage("competition-active", "{prefix}<white>A competition is already active! Please wait until it is over.");
+    public @NonNull Message<?, ?> getCompetitionActive() {
+        return getMessage("competition-active", "{prefix}<white>A competition is already active! Please wait until it is over.");
     }
 
-    public @NonNull ComponentMessage<?, ?> getStewInvalid() {
-        return getComponentMessage("stew-invalid", "{prefix}<white>This fish stew is no longer valid.");
+    public @NonNull Message<?, ?> getStewInvalid() {
+        return getMessage("stew-invalid", "{prefix}<white>This fish stew is no longer valid.");
     }
 
     @Override
-    public @NonNull ComponentMessage<?, ?> getComponentMessage(@NonNull String path, @NonNull Object def) {
-        return super.getComponentMessage(path, def).replace("{prefix}", getPrefix());
+    public @NonNull Message<?, ?> getMessage(@NonNull String path, @NonNull Object def) {
+        return super.getMessage(path, def).replace("{prefix}", getPrefix());
     }
 
     @Override

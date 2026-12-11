@@ -8,7 +8,7 @@ dependencyResolutionManagement {
             library("evenmorefish", "com.oheers.evenmorefish:even-more-fish-plugin:2.5.0")
 
             // implementation dependencies
-            library("daisylib", "uk.firedev:DaisyLib:4.2")
+            library("daisylib", "uk.firedev:DaisyLib:4.7")
 
             // library dependencies
             library("bstats", "org.bstats:bstats-bukkit:3.2.1")
